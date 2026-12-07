@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Source packages and assignment documents
+*.zip
+*.pdf
+*.docx
+*.user
+*.slnLaunch
+*.slnLaunch.user
+test.txt
+test_receive.txt
+
+# Working notes
+tuan-3/KE_HOACH_TICH_HOP_TUAN_1_2_3.md
