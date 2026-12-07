@@ -6,13 +6,4 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="../../tuan-2/ChatShared/ChatMessage.cs" Link="Chat/ChatMessage.cs" />
-    <Compile Include="../../tuan-2/ChatShared/JsonLineProtocol.cs" Link="Chat/JsonLineProtocol.cs" />
-    <Compile Include="../../tuan-2/ChatServer/ChatServerService.cs" Link="Chat/ChatServerService.cs" />
-    <Compile Include="../../tuan-2/ChatServer/ServerForm.cs" Link="Chat/ServerForm.cs" />
-    <Compile Include="../../tuan-2/tuan-2/ChatClientService.cs" Link="Chat/ChatClientService.cs" />
-    <Compile Include="../../tuan-2/tuan-2/ClientForm.cs" Link="Chat/ClientForm.cs" />
-    <Compile Include="../RdpClient/RdpForm.cs" Link="Remote/RdpForm.cs" />
-  </ItemGroup>
 </Project>

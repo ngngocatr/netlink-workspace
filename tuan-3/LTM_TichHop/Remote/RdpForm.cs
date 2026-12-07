@@ -1,0 +1,11 @@
+using System.Diagnostics;
+
+namespace RdpClient;
+
+public sealed class RdpForm : Form
+{
+    private readonly TextBox _server = new() { PlaceholderText = "Ví dụ: 192.168.1.10" }; private readonly TextBox _user = new() { PlaceholderText = "Tên đăng nhập Windows" }; private readonly TextBox _password = new() { PlaceholderText = "Mật khẩu", UseSystemPasswordChar = true }; private readonly Label _status = new() { AutoSize = true, Text = "Chưa kết nối." }; private Process? _process;
+    public RdpForm() { Text = "Điều khiển Desktop từ xa"; ClientSize = new Size(600, 300); TableLayoutPanel fields = new() { Dock = DockStyle.Top, Padding = new Padding(30), ColumnCount = 2, RowCount = 4 }; fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110)); fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); fields.Controls.Add(new Label { Text = "Máy chủ:" }, 0, 0); fields.Controls.Add(_server, 1, 0); fields.Controls.Add(new Label { Text = "Tài khoản:" }, 0, 1); fields.Controls.Add(_user, 1, 1); fields.Controls.Add(new Label { Text = "Mật khẩu:" }, 0, 2); fields.Controls.Add(_password, 1, 2); Button connect = new() { Text = "Kết nối RDP" }; Button disconnect = new() { Text = "Ngắt kết nối" }; connect.Click += (_, _) => Connect(); disconnect.Click += (_, _) => Disconnect(); fields.Controls.Add(connect, 0, 3); fields.Controls.Add(disconnect, 1, 3); Controls.Add(_status); _status.Dock = DockStyle.Bottom; Controls.Add(fields); FormClosing += (_, _) => Disconnect(); }
+    private void Connect() { if (string.IsNullOrWhiteSpace(_server.Text) || string.IsNullOrWhiteSpace(_user.Text) || string.IsNullOrWhiteSpace(_password.Text)) { MessageBox.Show("Nhập Server, User name và Password."); return; } if (MessageBox.Show("Chỉ tiếp tục khi bạn được phép truy cập máy này.", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return; try { _process = Process.Start(new ProcessStartInfo { FileName = "mstsc.exe", Arguments = $"/v:{_server.Text.Trim()}", UseShellExecute = true }); _password.Clear(); _status.Text = "Đã mở Remote Desktop Connection."; } catch (Exception ex) { _status.Text = ex.Message; } }
+    private void Disconnect() { if (_process is { HasExited: false }) _process.CloseMainWindow(); _process?.Dispose(); _process = null; }
+}
